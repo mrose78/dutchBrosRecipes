@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dutch Bros Recipe Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1B3A6B;
+    --blue-light: #2756a8;
+    --yellow: #FFC20E;
+    --yellow-dark: #e0a800;
+    --red: #C8102E;
+    --white: #ffffff;
+    --off-white: #f5f7fa;
+    --gray: #6b7280;
+    --light-gray: #e5e7eb;
+    --green: #166534;
+    --green-bg: #dcfce7;
+    --amber-bg: #fef9c3;
+    --amber-text: #854d0e;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(27,58,107,0.08);
+    --shadow-hover: 0 6px 28px rgba(27,58,107,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--blue);
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--light-gray);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(27,58,107,0.07);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--blue);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .logo-wrap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .db-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+  .db-logo .wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+  .db-logo .sub {
+    font-family: 'Barlow', sans-serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 1px;
+  }
+  .stripe-bar {
+    display: flex;
+    height: 4px;
+    width: 100%;
+    margin-top: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .stripe-bar span { flex: 1; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .btn-home {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 2px solid var(--blue);
+    color: var(--blue);
+    background: transparent;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-home:hover { background: var(--blue); color: var(--white); }
+
+  /* ---- HERO SECTION ---- */
+  .hero {
+    background: var(--blue);
+    padding: 3.5rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,194,14,0.08);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: rgba(200,16,46,0.07);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 7vw, 52px);
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    margin-bottom: 1.75rem;
+    position: relative;
+  }
+  .hero-stripe {
+    display: flex;
+    height: 5px;
+    width: 120px;
+    margin: 0 auto 1.75rem;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .hero-stripe span { flex: 1; }
+
+  /* Search */
+  .search-wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border-radius: 999px;
+    border: none;
+    font-size: 16px;
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--blue);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+  .search-wrap input:focus { box-shadow: 0 4px 24px rgba(255,194,14,0.4); }
+  .search-wrap input::placeholder { color: #9ca3af; }
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .search-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; }
+
+  /* ---- CONTENT ---- */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Filter tabs */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .tabs {
+    display: flex;
+    background: var(--white);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+    border: 1px solid var(--light-gray);
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab:hover { color: var(--blue); }
+  .tab.active { background: var(--blue); color: var(--yellow); }
+  .result-count {
+    font-size: 14px;
+    color: var(--gray);
+  }
+  .result-count strong { color: var(--blue); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.1rem 1rem;
+    text-align: center;
+    border: 1px solid var(--light-gray);
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num.blue { color: var(--blue); }
+  .stat-num.green { color: var(--green); }
+  .stat-num.amber { color: #b45309; }
+  .stat-lbl { font-size: 12px; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gray); }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Recipe grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  /* Recipe card */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--light-gray);
+    border-left: 5px solid var(--light-gray);
+    padding: 1.1rem 1.1rem 1rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.18s, transform 0.18s;
+    cursor: default;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.makeable { border-left-color: #16a34a; }
+  .card.partial  { border-left-color: var(--yellow-dark); }
+  .card.missing  { border-left-color: var(--red); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .card-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--blue);
+    line-height: 1.2;
+  }
+  .badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .badge.ready  { background: var(--green-bg); color: var(--green); }
+  .badge.partial { background: var(--amber-bg); color: var(--amber-text); }
+  .badge.no     { background: var(--red-bg); color: var(--red-text); }
+
+  .syrup-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .tag.have { background: var(--green-bg); color: var(--green); }
+  .tag.need { background: var(--red-bg); color: var(--red-text); }
+  .tag.val  { background: var(--amber-bg); color: var(--amber-text); }
+
+  .no-syrup { font-size: 13px; color: #9ca3af; font-style: italic; }
+
+  /* Empty state */
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--gray);
+  }
+  .empty svg { width: 48px; height: 48px; stroke: #d1d5db; fill: none; margin-bottom: 1rem; }
+  .empty p { font-size: 16px; }
+
+  /* Loader */
+  .loader {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4rem;
+    gap: 16px;
+    color: var(--gray);
+  }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--light-gray);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Mobile nav */
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .header-right { display: none; }
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .grid { grid-template-columns: 1fr; }
+    .filter-row { flex-direction: column; align-items: flex-start; }
+    .tabs { width: 100%; justify-content: stretch; }
+    .tab { flex: 1; text-align: center; font-size: 12px; padding: 8px 10px; }
+  }
+
+  /* Footer stripe */
+  .footer-stripe {
+    display: flex;
+    height: 6px;
+    width: 100%;
+    position: fixed;
+    bottom: 0; left: 0;
+  }
+  .footer-stripe span { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner" style="justify-content:center;">
+    <div class="db-logo">
+      <span class="wordmark">Dutch Bros</span>
+      <span class="sub">Coffee</span>
+      <div class="stripe-bar">
+        <span style="background:#1B3A6B"></span>
+        <span style="background:#FFC20E"></span>
+        <span style="background:#C8102E"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripe">
+    <span style="background:#FFC20E"></span>
+    <span style="background:#C8102E"></span>
+    <span style="background:#ffffff"></span>
+  </div>
+  <h1>Recipe Finder</h1>
+  <p>Find drinks you can make with your Torani syrups</p>
+  <div class="search-wrap">
+    <span class="search-icon">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </span>
+    <input type="text" id="search" placeholder="Search recipes..." oninput="filterAndRender()">
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num blue" id="s-total">—</div>
+      <div class="stat-lbl">Total Recipes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num green" id="s-makeable">—</div>
+      <div class="stat-lbl">Ready to Make</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num amber" id="s-partial">—</div>
+      <div class="stat-lbl">Partially Stocked</div>
+    </div>
+  </div>
+
+  <!-- Filter row -->
+  <div class="filter-row">
+    <div class="tabs">
+      <button class="tab active" onclick="setMode('all',this)">All</button>
+      <button class="tab" onclick="setMode('makeable',this)">Can Make</button>
+      <button class="tab" onclick="setMode('partial',this)">Partial</button>
+      <button class="tab" onclick="setMode('missing',this)">Missing</button>
+    </div>
+    <span class="result-count" id="result-count"></span>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#16a34a"></div>Syrup in stock</div>
+    <div class="legend-item"><div class="dot" style="background:#b45309"></div>Need to buy</div>
+    <div class="legend-item"><div class="dot" style="background:#991b1b"></div>Not in stock</div>
+  </div>
+
+  <!-- Grid -->
+  <div class="grid" id="grid">
+    <div class="loader"><div class="spinner"></div><span>Loading the menu...</span></div>
+  </div>
+</div>
+
+<!-- FOOTER STRIPE -->
+<div class="footer-stripe">
+  <span style="background:#1B3A6B;flex:2"></span>
+  <span style="background:#FFC20E;flex:1"></span>
+  <span style="background:#C8102E;flex:1"></span>
+</div>
+
+<script>
+//const CSV_URL = "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://docs.google.com/spreadsheets/d/e/2PACX-1vTb3h5KGfFCcPDA8VgyYX0Ud7-gf2d8ya4soPMt3cCTcn93gxy0c5iozxcTDxaaSEIo94VpKzeOb6Ho/pub?output=csv");
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTb3h5KGfFCcPDA8VgyYX0Ud7-gf2d8ya4soPMt3cCTcn93gxy0c5iozxcTDxaaSEIo94VpKzeOb6Ho/pub?output=csv";
+let recipes = [], mode = 'all';
+
+function parseCSV(text) {
+  // Split lines and filter out empty rows
+  const lines = text.trim().split('\n').map(l => {
+    const cols = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < l.length; i++) {
+      if (l[i] === '"') { inQ = !inQ; }
+      else if (l[i] === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else { cur += l[i]; }
+    }
+    cols.push(cur.trim());
+    return cols;
+  });
+
+  const header = lines[0];
+  
+  // 1. Identify which syrups are "In Stock" based on the (*) in the header
+  // Syrups start at Column B (index 1 in a 0-based array)
+  const syrupsRaw = header.slice(1); 
+  const syrupNames = syrupsRaw.map(s => s.replace(/\s*\(\*\)/g, '').trim());
+  const inStockMap = syrupsRaw.map(s => s.includes('(*)'));
+
+  const result = [];
+
+  // 2. Iterate through each Recipe Row (starting at row 2)
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i];
+    const recipeName = (row[0] || '').trim(); // Recipe Name is in Column A
+    
+    if (!recipeName) continue;
+
+    const needed = [];
+    
+    // 3. Check every syrup column for this specific recipe
+    for (let j = 0; j < syrupNames.length; j++) {
+      const cellValue = (row[j + 1] || '').trim(); // +1 because syrups start at Col B
+      
+      // If the cell isn't empty, this recipe requires this syrup
+      if (cellValue !== "") {
+        needed.push({
+          name: syrupNames[j],
+          have: inStockMap[j],
+          // Keep the value (X, 0.5, 0.75) for the UI
+          val: cellValue.toUpperCase() === 'X' ? null : cellValue 
+        });
+      }
+    }
+
+    result.push({ name: recipeName, needed });
+  }
+  return result;
+}
+
+function getStatus(r) {
+  if (!r.needed.length) return 'makeable';
+  const miss = r.needed.filter(s => !s.have).length;
+  if (miss === 0) return 'makeable';
+  if (miss < r.needed.length) return 'partial';
+  return 'missing';
+}
+
+function renderCard(r) {
+  const st = getStatus(r);
+  const badgeMap = { makeable: ['ready','Ready!'], partial: ['partial','Partial'], missing: ['no','Missing'] };
+  const borderMap = { makeable: 'makeable', partial: 'partial', missing: 'missing' };
+  const [bc, bl] = badgeMap[st];
+  const tags = r.needed.map(s => {
+    const cls = s.have ? 'have' : (s.val ? 'val' : 'need');
+    return `<span class="tag ${cls}">${s.val ? s.name + ' (' + s.val + ')' : s.name}</span>`;
+  }).join('');
+  return `<div class="card ${borderMap[st]}">
+    <div class="card-header">
+      <div class="card-name">${r.name}</div>
+      <span class="badge ${bc}">${bl}</span>
+    </div>
+    <div class="syrup-tags">${tags || '<span class="no-syrup">No syrup info available</span>'}</div>
+  </div>`;
+}
+
+function filterAndRender() {
+  const q = document.getElementById('search').value.toLowerCase();
+  let shown = recipes.filter(r => r.name.toLowerCase().includes(q));
+  if (mode === 'makeable') shown = shown.filter(r => getStatus(r) === 'makeable');
+  else if (mode === 'partial') shown = shown.filter(r => getStatus(r) === 'partial');
+  else if (mode === 'missing') shown = shown.filter(r => getStatus(r) === 'missing');
+  document.getElementById('result-count').innerHTML = `<strong>${shown.length}</strong> recipe${shown.length !== 1 ? 's' : ''}`;
+  document.getElementById('grid').innerHTML = shown.length
+    ? shown.map(renderCard).join('')
+    : `<div class="empty"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>No recipes found.</p></div>`;
+}
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterAndRender();
+}
+
+fetch(CSV_URL).then(r => r.text()).then(text => {
+  recipes = parseCSV(text);
+  const makeable = recipes.filter(r => getStatus(r) === 'makeable').length;
+  const partial = recipes.filter(r => getStatus(r) === 'partial').length;
+  document.getElementById('s-total').textContent = recipes.length;
+  document.getElementById('s-makeable').textContent = makeable;
+  document.getElementById('s-partial').textContent = partial;
+  filterAndRender();
+}).catch(err => {
+  document.getElementById('grid').innerHTML = `<div class="empty"><p>Could not load data. Please check your connection and try again.</p></div>`;
+  console.error(err);
+});
+</script>
+</body>
+</html>
